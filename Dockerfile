@@ -14,7 +14,8 @@ RUN npm install --production
 COPY . .
 
 # Expose the port
-EXPOSE 7860
+EXPOSE 80
 
 # Start the addon
+
 CMD ["node", "server.js"]
