@@ -3,7 +3,7 @@ const addonInterface = require("./addon");
 
 // Use STREMIO_BIND_ADDR if available (for Stremio system addons)
 const bindAddr = process.env.STREMIO_BIND_ADDR || "127.0.0.1";
-const PORT = process.env.PORT || 7860;
+const PORT = process.env.PORT || 80;
 
 // Start the server with minimal caching
 serveHTTP(addonInterface, { 
@@ -30,4 +30,5 @@ console.log(`🎬 Default catalog: http://${bindAddr}:${PORT}/catalog/movie/ytdo
 console.log(`🎭 Categories: http://${bindAddr}:${PORT}/catalog/movie/ytdocs/genre=nature.json`);
 console.log(`💡 Search: http://${bindAddr}:${PORT}/catalog/movie/ytdocs/search=conspiracy.json`);
 console.log(`⚙️  Using YouTube API key: ${process.env.YT_API_KEY ? "From environment" : "Default"}`);
+
 console.log(`===========================================\n`);
