@@ -7,11 +7,11 @@ const cache = new NodeCache({ stdTTL: 3600 });
 
 // Updated OAuth tokens with new credentials
 const token = {
-  access_token: "ya29.a0ATi6K2s4zfAhfPWrM-CWOe_6VSnjclC4bXDJemyAAYHgs_IxFLYfmB-eM0Fpy7LHAhSdX4XeOrNtk3wMRKzjut_Xaf-DLn6CyCsWVUaJxfqwzm2vfqjFIGFzkXI5Jp3vX4QYxquZXx0ez7y9LX-RUlbJiP6K1OIq1UJTaUlfqYOGShiYJyVCnXNv6LmewObZMwxqaHsaCgYKAW8SARcSFQHGX2MisQuUB4M-Nqbl-lweousTKw0206",
-  refresh_token: "1//03wDtlIECbVBGCgYIARAAGAMSNwF-L9Ir_lYvgjtvYKjwgGJBHczxHpGrRs7iRZ-2XP5K7JNbz_awssVeARk4YgOAATCbnIxwWcQ",
-  scope: "https://www.googleapis.com/auth/youtube.readonly",
-  token_type: "Bearer",
-  expiry_date: 1763286042963 // January 11, 2026
+  "access_token": "ya29.a0ATi6K2s4zfAhfPWrM-CWOe_6VSnjclC4bXDJemyAAYHgs_IxFLYfmB-eM0Fpy7LHAhSdX4XeOrNtk3wMRKzjut_Xaf-DLn6CyCsWVUaJxfqwzm2vfqjFIGFzkXI5Jp3vX4QYxquZXx0ez7y9LX-RUlbJiP6K1OIq1UJTaUlfqYOGShiYJyVCnXNv6LmewObZMwxqaHsaCgYKAW8SARcSFQHGX2MisQuUB4M-Nqbl-lweousTKw0206",
+  "refresh_token": "1//03wDtlIECbVBGCgYIARAAGAMSNwF-L9Ir_lYvgjtvYKjwgGJBHczxHpGrRs7iRZ-2XP5K7JNbz_awssVeARk4YgOAATCbnIxwWcQ",
+  "scope": "https://www.googleapis.com/auth/youtube.readonly",
+  "token_type": "Bearer",
+  "expiry_date": 1763286042963
 };
 
 // API Key as fallback/alternative
@@ -23,7 +23,6 @@ const oauth2Client = new google.auth.OAuth2(
   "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",
   "http://localhost" // not used here unless doing live OAuth flow
 );
-
 // Set credentials in memory
 oauth2Client.setCredentials(token);
 
