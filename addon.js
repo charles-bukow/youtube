@@ -5,17 +5,14 @@ const NodeCache = require("node-cache");
 // Optional: if you use caching elsewhere
 const cache = new NodeCache({ stdTTL: 3600 });
 
-// Updated OAuth tokens with new credentials
+// Hardcoded OAuth tokens (replace with actual token values)
 const token = {
-  access_token: "ya29.a0ATi6K2s4zfAhfPWrM-CWOe_6VSnjclC4bXDJemyAAYHgs_IxFLYfmB-eM0Fpy7LHAhSdX4XeOrNtk3wMRKzjut_Xaf-DLn6CyCsWVUaJxfqwzm2vfqjFIGFzkXI5Jp3vX4QYxquZXx0ez7y9LX-RUlbJiP6K1OIq1UJTaUlfqYOGShiYJyVCnXNv6LmewObZMwxqaHsaCgYKAW8SARcSFQHGX2MisQuUB4M-Nqbl-lweousTKw0206",
-  refresh_token: "1//03wDtlIECbVBGCgYIARAAGAMSNwF-L9Ir_lYvgjtvYKjwgGJBHczxHpGrRs7iRZ-2XP5K7JNbz_awssVeARk4YgOAATCbnIxwWcQ",
+  access_token: "ya29.a0AW4XtxitOJqNQRYaU-dNJVvhlZkyUxtKvwoiQCgKAAtbpgaFqBoA66KUfGVx7nIGIIPvOITXuV_wha1gfEoCb-mUS2w8-n_oL9bF2GK6_u_MvRAqoHAoCePpizyWiCuWqvl34y9yA6c-x1d7DdODRe6s46_Lohx9JfX0qbCpaCgYKAYISARQSFQHGX2MiuFYIV8q_XcOm4oVJ2wtRJQ0175", // <-- your actual token
+  refresh_token: "1//03p-f_j_yN-X3CgYIARAAGAMSNwF-L9IrYAAAyDgBjMbh4H1cOuZMbmmL848MbAKadfF7r21w8MMA9eMxjLpHVUA2AyolKlCumKY",                  // optional but good to have
   scope: "https://www.googleapis.com/auth/youtube.readonly",
   token_type: "Bearer",
-  expiry_date: 1763286042963 // January 11, 2026
+  expiry_date: 1747515139315 // or actual timestamp
 };
-
-// API Key as fallback/alternative
-const API_KEY = "AIzaSyBknS3d8u7Md_ieLrB9TyVjTEkaqLa7P3k";
 
 // Initialize OAuth2 client
 const oauth2Client = new google.auth.OAuth2(
@@ -90,7 +87,7 @@ const playlistGenres = [
 
 const manifest = {
   id: "hy.community.ytdocumentaries",
-  version: "0.5.1",
+  version: "0.5.0",
   name: "YouTube Documentaries",
   description: "Discover documentaries from YouTube with channels, playlists, and genres",
   logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/1280px-YouTube_full-color_icon_%282017%29.svg.png",
@@ -164,17 +161,6 @@ const manifest = {
 };
 
 const builder = new addonBuilder(manifest);
-
-// Helper function to get YouTube client with fallback auth
-function getYouTubeClient() {
-  // Try OAuth first, fall back to API key if needed
-  try {
-    return google.youtube({ version: "v3", auth: oauth2Client });
-  } catch (error) {
-    console.warn("OAuth failed, using API key:", error.message);
-    return google.youtube({ version: "v3", auth: API_KEY });
-  }
-}
 
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
   const skip = parseInt(extra.skip || 0);
@@ -447,7 +433,7 @@ builder.defineStreamHandler(({ type, id }) => {
 // Enhanced search function that can handle videos, channels and playlists
 async function searchYouTube({ query, maxResults = 100, skip = 0, type = 'video' }) {
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     
     // The key is to use the specific search filters YouTube uses to filter by type
     const searchParams = {
@@ -515,7 +501,7 @@ async function fetchTags(videoId) {
   if (cached) return cached;
   
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     const res = await youtube.videos.list({ part: "snippet", id: videoId });
     const tags = res.data.items?.[0]?.snippet?.tags || [];
     cache.set(cacheKey, tags);
@@ -532,7 +518,7 @@ async function fetchVideoMeta(videoId) {
   if (cached) return cached;
 
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     const res = await youtube.videos.list({
       part: "snippet,contentDetails,statistics",
       id: videoId
@@ -590,7 +576,7 @@ function formatViewCount(viewCount) {
 // Specifically search for YouTube channels containing documentaries
 async function fetchChannelInfo(channelId) {
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     const res = await youtube.channels.list({
       part: "snippet,statistics,brandingSettings",
       id: channelId
@@ -642,7 +628,7 @@ function formatVideoCount(count) {
 
 async function fetchChannelVideos(channelId, maxResults = 50) {
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     
     // First get uploads playlist ID for the channel
     const channelRes = await youtube.channels.list({
@@ -675,7 +661,7 @@ async function fetchChannelVideos(channelId, maxResults = 50) {
 
 async function fetchPlaylistInfo(playlistId) {
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     const res = await youtube.playlists.list({
       part: "snippet,contentDetails,status",
       id: playlistId
@@ -703,7 +689,7 @@ async function fetchPlaylistInfo(playlistId) {
 
 async function fetchPlaylistVideos(playlistId, maxResults = 50) {
   try {
-    const youtube = getYouTubeClient();
+    const youtube = google.youtube({ version: "v3", auth: oauth2Client });
     
     // We need to request more videos for playlists since some might be unavailable
     const res = await youtube.playlistItems.list({
