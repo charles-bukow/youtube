@@ -26,7 +26,7 @@ oauth2Client.setCredentials(token);
 // Rename the keys to whatever you want them called in the UI
 const MY_PLAYLISTS = {
   "UFO & The Unexplained":   "PLCTnMZgO7l2s3pedqfz0qxhULPda_Vx5_",
-  "My Documentaries":        "PLZT-q12T7cjjUC5BE6cZ77uD_cwCfpfyU"
+  "Mystery Archive":        "PLO6SjU9EC7_TwziHa9As93k3JD3OdJsPS"
 };
 
 const MY_PLAYLIST_NAMES = Object.keys(MY_PLAYLISTS);
