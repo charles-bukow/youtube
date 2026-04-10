@@ -7,11 +7,10 @@ const PORT = process.env.PORT || 7000;
 serveHTTP(addonInterface, {
   port: PORT,
   bindAddr: bindAddr,
-  cacheMaxAge: 5 * 60 // 5 minutes
+  cacheMaxAge: 5 * 60
 });
 
 console.log(`\n=== STREMIO YOUTUBE DOCUMENTARIES ADDON ===`);
 console.log(`📡 Server started on:  http://${bindAddr}:${PORT}`);
 console.log(`🔗 Add to Stremio:     http://${bindAddr}:${PORT}/manifest.json`);
-console.log(`❤️  Healthcheck:        http://${bindAddr}:${PORT}/manifest.json`);
 console.log(`===========================================\n`);
