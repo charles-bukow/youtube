@@ -54,7 +54,7 @@ const playlistGenres = [
   "Science Explained", "History Timeline", "Compelling Evidence",
   "Conspiracies and Cover Ups", "Cultural Insights", "YouTube Originals",
   "Hidden Histories", "The UFO Phenomenon", "Mythology Series",
-  "Conspiracy Deep Dives", "Survival Stories"
+  "Conspiracy Deep Dives", "Survival Stories", "Paranormal Documentaries"
 ];
 
 const manifest = {
