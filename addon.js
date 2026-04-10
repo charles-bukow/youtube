@@ -1,7 +1,6 @@
 const { addonBuilder } = require("stremio-addon-sdk");
 const { google } = require("googleapis");
 const NodeCache = require("node-cache");
-const axios = require("axios");
 
 const cache = new NodeCache({ stdTTL: 3600 });
 
@@ -21,13 +20,6 @@ const oauth2Client = new google.auth.OAuth2(
   "http://localhost"
 );
 oauth2Client.setCredentials(token);
-
-// === PIPED INSTANCES ===
-const PIPED_INSTANCES = [
-  "https://pipedapi.kavin.rocks",
-  "https://pipedapi.tokhmi.xyz",
-  "https://piped-api.garudalinux.org"
-];
 
 // === YOUR PERSONAL PLAYLISTS ===
 // Key = genre label shown in dropdown, Value = YouTube playlist ID
@@ -369,71 +361,25 @@ builder.defineMetaHandler(async ({ type, id }) => {
   return { meta: null };
 });
 
-// === STREAM HANDLER — PIPED ===
-builder.defineStreamHandler(async ({ type, id }) => {
+// === STREAM HANDLER — ytId ===
+builder.defineStreamHandler(({ type, id }) => {
   if (type !== "documentary" || !id.startsWith("yt:")) {
-    return { streams: [] };
+    return Promise.resolve({ streams: [] });
   }
 
   const videoId = id.split(":")[1];
-  console.log(`[STREAM] Fetching via Piped for ${videoId}`);
+  console.log(`[STREAM] ytId for ${videoId}`);
 
-  const streams = await getStreams(videoId);
-  return { streams };
+  return Promise.resolve({
+    streams: [
+      {
+        name: "YouTube",
+        title: "▶ Play",
+        ytId: videoId
+      }
+    ]
+  });
 });
-
-// === PIPED STREAM FETCHER ===
-async function getStreams(videoId) {
-  for (const instance of PIPED_INSTANCES) {
-    try {
-      const res = await axios.get(`${instance}/streams/${videoId}`, {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        timeout: 5000
-      });
-
-      const json = res.data;
-      if (!json || json.error) continue;
-
-      const streams = [];
-
-      if (json.hls) {
-        streams.push({
-          name: "YouTube",
-          title: "▶ Stream (HLS)",
-          url: json.hls,
-          behaviorHints: { notWebReady: false }
-        });
-      }
-
-      const videoStreams = (json.videoStreams || [])
-        .filter(s => s.videoOnly === false && s.url)
-        .sort((a, b) => (parseInt(b.quality) || 0) - (parseInt(a.quality) || 0))
-        .slice(0, 3);
-
-      for (const s of videoStreams) {
-        streams.push({
-          name: "YouTube",
-          title: `▶ ${s.quality || "?"}`,
-          url: s.url
-        });
-      }
-
-      if (streams.length > 0) {
-        console.log(`[STREAM] Got ${streams.length} streams from ${instance}`);
-        return streams;
-      }
-    } catch (e) {
-      console.warn(`[STREAM] Piped instance failed (${instance}):`, e.message);
-    }
-  }
-
-  console.warn(`[STREAM] All Piped instances failed for ${videoId}, falling back`);
-  return [{
-    name: "YouTube",
-    title: "▶ Open on YouTube",
-    externalUrl: `https://www.youtube.com/watch?v=${videoId}`
-  }];
-}
 
 // === YOUTUBE SEARCH ===
 async function searchYouTube({ query, maxResults = 100, skip = 0, type = "video" }) {
