@@ -44,8 +44,8 @@ const documentaryGenres = [
 const channelGenres = [
   "Paranormal", "Explainers", "Historical Deep Dives", "True Crime Channels",
   "Science Channels", "Political Commentary", "Philosophy", "The Unexplained",
-  "Space & Universe", "Engineering & Tech", "Wildlife & Expeditions",
-  "Documentary Filmmakers", "Narrated Storytelling", "Fact-based Channels",
+  "Space & Universe", "Engineering & Tech", "@AbsoluteDocumentaries",
+  "Documentary Filmmakers", "@HISTORY", "Fact-based Channels",
   "The Smoking Gun"
 ];
 
@@ -54,7 +54,7 @@ const playlistGenres = [
   "Science Explained", "History Timeline", "Compelling Evidence",
   "Conspiracies and Cover Ups", "Cultural Insights", "YouTube Originals",
   "Hidden Histories", "The UFO Phenomenon", "Mythology Series",
-  "Conspiracy Deep Dives", "Survival Stories", "Paranormal Documentaries"
+  "Conspiracy Deep Dives", "@ExtremeMysteries", "Paranormal Documentaries"
 ];
 
 const manifest = {
